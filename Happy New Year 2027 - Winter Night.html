@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy New Year 2027 — বাংলার শীতের রাত</title>
+
+  <!-- Google Fonts: Elegant Display & Crisp Bengali Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Hind+Siliguri:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --gold: #ffd479;
+      --gold-deep: #d89b2b;
+      --text-light: #f6f3ec;
+      --text-muted: rgba(246, 243, 236, 0.88);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      color: var(--text-light);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==============================
+       SCENE LAYERS (Photorealistic Base)
+       ============================== */
+    .scene {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #060910;
+    }
+
+    .bg-photo {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(180deg,
+          rgba(5, 9, 18, 0.85) 0%,
+          rgba(7, 12, 22, 0.65) 45%,
+          rgba(12, 10, 14, 0.55) 75%,
+          rgba(6, 5, 8, 0.92) 100%
+        ),
+        radial-gradient(circle at 50% 82%, rgba(255, 132, 38, 0.34) 0%, rgba(16, 24, 42, 0.88) 46%, #050811 100%);
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      transform: scale(1.03);
+    }
+
+    /* Warm stove glow, fog & canvas layers */
+    .stove-glow {
+      position: absolute;
+      left: 50%;
+      bottom: -8%;
+      width: min(92vw, 760px);
+      height: 46dvh;
+      transform: translateX(-50%);
+      background: radial-gradient(
+        ellipse at 50% 80%,
+        rgba(255, 145, 50, 0.36) 0%,
+        rgba(218, 92, 24, 0.16) 35%,
+        rgba(0, 0, 0, 0) 72%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .fog-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background:
+        radial-gradient(ellipse at 20% 60%, rgba(190, 210, 235, 0.10) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 72%, rgba(190, 210, 235, 0.08) 0%, transparent 50%);
+    }
+
+    .fog-layer.fog-two {
+      opacity: 0.65;
+    }
+
+    #atmosphereCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      background: radial-gradient(circle at 50% 42%, transparent 48%, rgba(3, 6, 12, 0.72) 100%);
+    }
+
+    .pitha-scene-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: clamp(220px, 46dvh, 420px);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .pitha-scene-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Warm flickering lantern (হারিকেন/কুপি) glow */
+    .lantern-glow {
+      transform-origin: 365px 258px;
+      animation: lanternPulse 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes lanternPulse {
+      0%   { opacity: 0.65; transform: scale(0.95); }
+      50%  { opacity: 0.95; transform: scale(1.06); }
+      100% { opacity: 0.78; transform: scale(1.0); }
+    }
+
+    /* Gentle floating golden New Year sparks rising from the fire */
+    .fire-spark {
+      animation: sparkRise 3.6s ease-out infinite;
+    }
+    .fire-spark.sp2 { animation-delay: 0.9s; }
+    .fire-spark.sp3 { animation-delay: 1.8s; }
+    .fire-spark.sp4 { animation-delay: 2.7s; }
+
+    @keyframes sparkRise {
+      0%   { transform: translate(0, 0) scale(1); opacity: 0; }
+      20%  { opacity: 0.95; }
+      80%  { opacity: 0.55; }
+      100% { transform: translate(18px, -110px) scale(0.3); opacity: 0; }
+    }
+
+    /* Subtle swaying winter palm (খেজুর গাছ) leaves */
+    .palm-frond {
+      transform-origin: 185px 150px;
+      animation: palmSway 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes palmSway {
+      0%   { transform: rotate(-1.5deg); }
+      100% { transform: rotate(2deg); }
+    }
+
+    /* Fire flame animation inside the clay stove */
+    .stove-flame {
+      transform-origin: 600px 312px;
+      animation: flameDance 0.65s ease-in-out infinite alternate;
+    }
+
+    .stove-flame.inner {
+      animation: flameDance 0.45s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes flameDance {
+      0%   { transform: scaleY(0.92) scaleX(0.96); opacity: 0.85; }
+      50%  { transform: scaleY(1.12) scaleX(1.04); opacity: 1; }
+      100% { transform: scaleY(0.98) scaleX(0.92); opacity: 0.9; }
+    }
+
+    /* Visible warm steam rising from the bhapa pitha pot */
+    .pot-steam {
+      animation: potSteamRise 2.8s ease-out infinite;
+    }
+    .pot-steam.s2 { animation-delay: 0.7s; }
+    .pot-steam.s3 { animation-delay: 1.4s; }
+    .pot-steam.s4 { animation-delay: 2.1s; }
+
+    @keyframes potSteamRise {
+      0%   { transform: translateY(0) scale(0.75); opacity: 0.0; }
+      18%  { opacity: 0.62; }
+      75%  { opacity: 0.30; }
+      100% { transform: translateY(-96px) scale(1.85); opacity: 0; }
+    }
+
+    /* Clay pot lid lifting up & down while making bhapa pitha */
+    .pot-lid {
+      transform-origin: 600px 222px;
+      transform: translateY(0px) rotate(0deg);
+      animation: lidLift 6s ease-in-out infinite;
+    }
+
+    @keyframes lidLift {
+      0%, 35%   { transform: translateY(0px) rotate(0deg); }
+      45%, 58%  { transform: translateY(-16px) rotate(-7deg); }
+      68%, 100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    /* Warm breathing glow of the stove on the surrounding mist */
+    .stove-glow {
+      position: absolute;
+      left: 50%;
+      bottom: -8%;
+      width: min(92vw, 760px);
+      height: 46dvh;
+      transform: translateX(-50%);
+      background: radial-gradient(
+        ellipse at 50% 80%,
+        rgba(255, 145, 50, 0.36) 0%,
+        rgba(218, 92, 24, 0.16) 35%,
+        rgba(0, 0, 0, 0) 72%
+      );
+      pointer-events: none;
+      z-index: 2;
+      animation: stoveGlowPulse 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes stoveGlowPulse {
+      0%   { opacity: 0.78; transform: translateX(-50%) scale(0.96); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1.05); }
+    }
+
+    /* Soft drifting fog layers */
+    .fog-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background:
+        radial-gradient(ellipse at 20% 60%, rgba(190, 210, 235, 0.10) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 72%, rgba(190, 210, 235, 0.08) 0%, transparent 50%);
+      animation: fogDrift 18s ease-in-out infinite alternate;
+    }
+
+    .fog-layer.fog-two {
+      opacity: 0.65;
+      animation-duration: 24s;
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes fogDrift {
+      0%   { transform: translateX(-3%) translateY(0); }
+      100% { transform: translateX(3%) translateY(-1.5%); }
+    }
+
+    /* Twinkling winter night stars & subtle moon */
+    .moon-glow {
+      position: absolute;
+      top: clamp(2.5rem, 8dvh, 5rem);
+      right: clamp(2rem, 10vw, 7rem);
+      width: clamp(46px, 7vw, 78px);
+      height: clamp(46px, 7vw, 78px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff9e6 0%, #f5dfa8 55%, rgba(255, 220, 150, 0.25) 100%);
+      box-shadow:
+        0 0 40px rgba(255, 228, 168, 0.45),
+        0 0 90px rgba(255, 210, 130, 0.22);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.85;
+    }
+
+    .pot-lid.is-open {
+      transform: translateY(-18px) rotate(-8deg);
+    }
+
+    @keyframes lidLift {
+      0%, 24%   { transform: translateY(0px) rotate(0deg); }
+      28%, 38%  { transform: translateY(-18px) rotate(-8deg); }
+      44%, 58%  { transform: translateY(0px) rotate(0deg); }
+      62%, 70%  { transform: translateY(-14px) rotate(-6deg); }
+      76%, 100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    /* Warm breath puff in winter night */
+    .person-warm-breath {
+      opacity: 0;
+      animation: breathPuff 3.4s ease-out infinite;
+    }
+
+    .person-warm-breath.delay {
+      animation-delay: 1.5s;
+    }
+
+    @keyframes breathPuff {
+      0%   { opacity: 0; transform: translate(0, 0) scale(0.6); }
+      25%  { opacity: 0.26; }
+      100% { opacity: 0; transform: translate(18px, -16px) scale(1.7); }
+    }
+
+    /* ==============================
+       UPPER-MIDDLE TEXT CONTAINER
+       (Fixed missing styles so all stages show properly above people)
+       ============================== */
+    .text-stage {
+      position: absolute;
+      top: calc(var(--safe-top) + clamp(2.2rem, 10dvh, 6.2rem));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92vw, 760px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: clamp(0.6rem, 1.6dvh, 1.15rem);
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    /* Stage 1: Number 11 */
+    .intro-number {
+      font-family: 'Cinzel', 'Playfair Display', serif;
+      font-size: clamp(3.4rem, 11vw, 6.4rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-shadow:
+        0 0 24px rgba(255, 200, 95, 0.55),
+        0 4px 20px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      transform: translateY(10px) scale(0.92);
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      height: 0;
+      overflow: visible;
+    }
+
+    .intro-number.is-visible {
+      opacity: 1;
+      height: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .intro-number.is-hidden {
+      opacity: 0;
+      height: 0;
+      transform: translateY(-12px) scale(0.86);
+      pointer-events: none;
+    }
+
+    /* Stage 2 & 3: Equation -> 2027 */
+    .equation-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: clamp(0.35rem, 1.4vw, 0.85rem);
+      opacity: 0;
+      transform: translateY(12px) scale(0.95);
+      transition:
+        opacity 0.6s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        gap 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .equation-wrap.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .equation-wrap.is-merged {
+      gap: 0;
+      transform: translateY(0) scale(1.38);
+    }
+
+    .token {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', 'Playfair Display', serif;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--gold);
+      text-shadow:
+        0 0 26px rgba(255, 204, 102, 0.5),
+        0 4px 18px rgba(0, 0, 0, 0.78);
+      transition:
+        opacity 0.5s ease,
+        max-width 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        margin 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .digit {
+      font-size: clamp(3.4rem, 12vw, 7.2rem);
+    }
+
+    .equation-wrap.is-merged .digit {
+      text-shadow:
+        0 0 36px rgba(255, 212, 121, 0.68),
+        0 0 12px rgba(255, 168, 76, 0.55),
+        0 6px 24px rgba(0, 0, 0, 0.8);
+    }
+
+    .plus {
+      font-size: clamp(1.9rem, 5.8vw, 3.2rem);
+      color: rgba(255, 224, 150, 0.85);
+      max-width: 2.2ch;
+      opacity: 1;
+    }
+
+    /* Collapse plus signs completely without leaving any empty space */
+    .plus.is-collapsed {
+      opacity: 0;
+      max-width: 0;
+      margin: 0;
+      transform: scale(0.4);
+    }
+
+    /* Stage 4: HAPPY NEW YEAR */
+    .headline {
+      font-family: 'Cinzel', 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 3.8vw, 2.15rem);
+      font-weight: 600;
+      letter-spacing: clamp(0.14em, 0.55vw, 0.28em);
+      color: var(--text-light);
+      text-shadow:
+        0 0 18px rgba(255, 212, 121, 0.35),
+        0 3px 14px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-top: 0.2rem;
+    }
+
+    .headline.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stage 5: Bengali Motivational Message */
+    .message {
+      max-width: 640px;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: clamp(0.95rem, 2.4vw, 1.2rem);
+      font-weight: 400;
+      line-height: 1.72;
+      color: var(--text-muted);
+      background: rgba(6, 10, 18, 0.42);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 212, 121, 0.18);
+      border-radius: 14px;
+      padding: clamp(0.7rem, 1.8vw, 1rem) clamp(1rem, 2.8vw, 1.5rem);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .message.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==============================
+       REPLAY BUTTON (No Music Button)
+       ============================== */
+    .replay-btn {
+      position: fixed;
+      right: clamp(1rem, 3vw, 2rem);
+      bottom: calc(var(--safe-bottom) + clamp(1rem, 3dvh, 2rem));
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--gold);
+      background: rgba(8, 13, 24, 0.64);
+      border: 1px solid rgba(255, 212, 121, 0.38);
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .replay-btn:hover {
+      background: rgba(255, 212, 121, 0.16);
+      border-color: rgba(255, 212, 121, 0.72);
+      transform: translateY(-2px);
+    }
+
+    .replay-btn:active {
+      transform: scale(0.96);
+    }
+
+    @media (max-width: 480px) {
+      .text-stage {
+        top: calc(var(--safe-top) + 9dvh);
+      }
+      .equation-wrap.is-merged {
+        transform: translateY(0) scale(1.24);
+      }
+      .message {
+        line-height: 1.65;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="scene" aria-label="বাংলাদেশের শীতের রাতের ভাপা পিঠার দৃশ্য ও নববর্ষ ২০২৭ শুভেচ্ছা">
+    <div class="bg-photo" role="presentation"></div>
+    <div class="moon-glow" role="presentation"></div>
+    <div class="stove-glow" role="presentation"></div>
+    <div class="fog-layer" role="presentation"></div>
+    <div class="fog-layer fog-two" role="presentation"></div>
+    <canvas id="atmosphereCanvas"></canvas>
+    <div class="vignette" role="presentation"></div>
+
+    <!-- Atmospheric Bengali Winter Night: Khejur Gach, Clay Stove, Steaming Bhapa Pitha & Lantern -->
+    <div class="pitha-scene-layer" role="img" aria-label="কুয়াশাচ্ছন্ন শীতের রাতে মাটির চুলায় ভাপা পিঠা, হারিকেনের আলো ও খেজুর গাছের দৃশ্য">
+      <svg class="pitha-scene-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Warm Fire/Stove Rim Light -->
+          <radialGradient id="chulaLight" cx="50%" cy="76%" r="48%">
+            <stop offset="0%" stop-color="#ffaa4c" stop-opacity="0.72" />
+            <stop offset="40%" stop-color="#e36d1f" stop-opacity="0.30" />
+            <stop offset="100%" stop-color="#0a0e18" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="lanternHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffd985" stop-opacity="0.85" />
+            <stop offset="45%" stop-color="#ff9b30" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#ff9b30" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="tableGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#2b1e16" />
+            <stop offset="100%" stop-color="#09070a" />
+          </linearGradient>
+          <linearGradient id="mistGround" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#131c2e" stop-opacity="0" />
+            <stop offset="100%" stop-color="#050810" stop-opacity="0.96" />
+          </linearGradient>
+        </defs>
+
+        <!-- Distant Misty Village Horizon & Soft Moonlit Trees -->
+        <path d="M0 320 Q180 285 360 315 T740 305 T1200 322 L1200 420 L0 420 Z" fill="#090e19" opacity="0.9" />
+
+        <!-- Silhouette of Traditional Village Hut (কুঁড়েঘর) in the far right mist -->
+        <g transform="translate(880, 210)" opacity="0.58">
+          <path d="M20 75 L95 25 L170 75 Z" fill="#0d1320" />
+          <rect x="38" y="75" width="114" height="58" fill="#0a0f1a" />
+          <!-- Warm tiny window light from the hut -->
+          <rect x="78" y="92" width="24" height="22" rx="2" fill="#ffb85c" opacity="0.45" />
+        </g>
+
+        <!-- Silhouette of Winter Date Palm Tree (খেজুর গাছ) on the left -->
+        <g opacity="0.72">
+          <path d="M168 380 Q176 260 186 150" fill="none" stroke="#080c15" stroke-width="18" stroke-linecap="round" />
+          <g class="palm-frond">
+            <path d="M186 150 Q120 115 70 155" fill="none" stroke="#080c15" stroke-width="9" stroke-linecap="round" />
+            <path d="M186 150 Q135 90 92 95" fill="none" stroke="#080c15" stroke-width="8" stroke-linecap="round" />
+            <path d="M186 150 Q180 80 205 62" fill="none" stroke="#080c15" stroke-width="7" stroke-linecap="round" />
+            <path d="M186 150 Q245 92 285 112" fill="none" stroke="#080c15" stroke-width="8" stroke-linecap="round" />
+            <path d="M186 150 Q255 135 298 175" fill="none" stroke="#080c15" stroke-width="9" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- Ambient Warm Glow from the Pitha Chula -->
+        <ellipse cx="600" cy="340" rx="480" ry="230" fill="url(#chulaLight)" />
+
+        <!-- Misty Ground Layer -->
+        <rect x="0" y="348" width="1200" height="72" fill="url(#mistGround)" />
+
+        <!-- Traditional Wooden/Bamboo Pitha Platform (মাচা/চৌকি) -->
+        <rect x="330" y="316" width="540" height="104" rx="5" fill="url(#tableGrad)" />
+        <rect x="320" y="310" width="560" height="11" rx="3" fill="#3a281d" />
+
+        <!-- Traditional Lantern / Kupi (হারিকেন) on the left of the stove -->
+        <g>
+          <circle class="lantern-glow" cx="365" cy="258" r="56" fill="url(#lanternHalo)" />
+          <path d="M352 310 L378 310 L374 282 L356 282 Z" fill="#231a15" />
+          <rect x="357" y="246" width="16" height="36" rx="4" fill="#ffcf75" opacity="0.72" stroke="#2c1d14" stroke-width="2" />
+          <path d="M350 246 Q365 228 380 246 Z" fill="#1e1612" />
+          <circle cx="365" cy="264" r="5" fill="#fff3c4" />
+        </g>
+
+        <!-- Plate of Fresh Steaming Bhapa Pitha & Patali Gur (ভাপা পিঠা ও খেজুরের গুড়) on the right -->
+        <g transform="translate(730, 290)">
+          <!-- Clay Plate -->
+          <ellipse cx="52" cy="22" rx="48" ry="8" fill="#4f3322" stroke="#7d4f32" stroke-width="1.5" />
+          <!-- Soft White/Golden Bhapa Pithas -->
+          <path d="M18 20 Q34 -4 50 20 Z" fill="#f3dfc0" />
+          <path d="M40 20 Q58 -10 76 20 Z" fill="#edd2a6" />
+          <path d="M62 20 Q78 -2 92 20 Z" fill="#f7e7cb" />
+          <!-- Small Steam rising from served pithas -->
+          <ellipse class="pot-steam s2" cx="46" cy="4" rx="10" ry="6" fill="#f0f5fc" opacity="0.45" />
+          <ellipse class="pot-steam s4" cx="68" cy="2" rx="11" ry="6" fill="#e8f0fa" opacity="0.4" />
+        </g>
+
+        <!-- Earthen Clay Stove (মাটির চুলা) & Steaming Pot (ভাপা পিঠার হাঁড়ি) -->
+        <path d="M525 312 Q538 264 560 256 L640 256 Q662 264 675 312 Z" fill="#1e1512" />
+        <!-- Inner dark hollow opening of the stove (চুলার মুখ) -->
+        <path d="M566 312 Q568 274 600 272 Q632 274 634 312 Z" fill="#0d0705" />
+        <clipPath id="stoveOpeningClip">
+          <path d="M566 312 Q568 274 600 272 Q632 274 634 312 Z" />
+        </clipPath>
+        <!-- Animated Burning Fire Flames clipped strictly inside the stove opening -->
+        <g clip-path="url(#stoveOpeningClip)">
+          <ellipse cx="600" cy="308" rx="34" ry="15" fill="#ff6a00" opacity="0.65" />
+          <path class="stove-flame" d="M578 314 Q589 278 600 294 Q611 274 622 314 Z" fill="#ff7b00" />
+          <path class="stove-flame inner" d="M588 314 Q595 288 600 298 Q606 286 612 314 Z" fill="#ffd447" />
+        </g>
+        <!-- Subtle warm rim around the stove mouth -->
+        <path d="M566 312 Q568 274 600 272 Q632 274 634 312" fill="none" stroke="#5c3118" stroke-width="2.5" opacity="0.8" />
+        <!-- Firewood logs inside the stove base -->
+        <rect x="572" y="306" width="56" height="5" rx="2.5" fill="#2b160c" />
+
+        <!-- Golden Embers / Sparks floating up into the winter night -->
+        <circle class="fire-spark" cx="592" cy="265" r="2.2" fill="#ffd479" />
+        <circle class="fire-spark sp2" cx="608" cy="260" r="1.8" fill="#ff9e42" />
+        <circle class="fire-spark sp3" cx="585" cy="255" r="2.0" fill="#ffe19c" />
+        <circle class="fire-spark sp4" cx="614" cy="258" r="1.6" fill="#ffaa4c" />
+
+        <!-- Clay Pot (ডেকচি/হাঁড়ি) & Animated Lid (ঢাকনা) -->
+        <path d="M548 256 Q540 224 568 216 L632 216 Q660 224 652 256 Z" fill="#2d1e17" stroke="#8a4e29" stroke-width="2" />
+        <ellipse cx="600" cy="216" rx="32" ry="7" fill="#462f21" />
+        <!-- Lid with handle -->
+        <g class="pot-lid">
+          <path d="M566 216 Q600 190 634 216 Z" fill="#3b261c" stroke="#9e5b34" stroke-width="1.6" />
+          <ellipse cx="600" cy="197" rx="9" ry="4.5" fill="#5e3c28" />
+        </g>
+
+        <!-- Visible Dense Rising Steam directly from the Bhapa Pitha Pot -->
+        <ellipse class="pot-steam" cx="588" cy="206" rx="24" ry="15" fill="#f0f5fc" />
+        <ellipse class="pot-steam s2" cx="612" cy="200" rx="28" ry="17" fill="#e2ebf6" />
+        <ellipse class="pot-steam s3" cx="596" cy="194" rx="26" ry="16" fill="#f5f8fc" />
+        <ellipse class="pot-steam s4" cx="605" cy="188" rx="22" ry="14" fill="#e8f0fa" />
+
+        <!-- Foreground subtle ground shadow -->
+        <rect x="0" y="396" width="1200" height="24" fill="#05070c" opacity="0.92" />
+      </svg>
+    </div>
+
+    <!-- Upper-Middle Text Stage -->
+    <section class="text-stage" aria-live="polite">
+      <!-- Stage 1 -->
+      <div id="introNumber" class="intro-number">11</div>
+
+      <!-- Stage 2 & 3 (Strictly NO '11 =' or equals sign) -->
+      <div id="equationWrap" class="equation-wrap" aria-label="2027">
+        <span class="token digit">2</span>
+        <span class="token plus">+</span>
+        <span class="token digit">0</span>
+        <span class="token plus">+</span>
+        <span class="token digit">2</span>
+        <span class="token plus">+</span>
+        <span class="token digit">7</span>
+      </div>
+
+      <!-- Stage 4 -->
+      <h1 id="headline" class="headline">HAPPY NEW YEAR</h1>
+
+      <!-- Stage 5 -->
+      <p id="message" class="message">
+        “স্বপ্নকে শুধু কল্পনায় রেখো না—প্রতিদিন ছোট ছোট পদক্ষেপে তাকে সত্যি করে তোলো। নতুন বছর হোক সাহস, অধ্যবসায় আর নতুন সম্ভাবনার শুরু।”
+      </p>
+    </section>
+
+    <!-- Only Replay Button (No Music Button) -->
+    <button id="replayBtn" class="replay-btn" type="button" aria-label="Replay New Year Animation">
+      ↻ Replay
+    </button>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ==========================================================
+         1. NEW YEAR ANIMATION SEQUENCE (Exact Timing & Bug-Free Reset)
+         ========================================================== */
+      const introNumber = document.getElementById("introNumber");
+      const equationWrap = document.getElementById("equationWrap");
+      const plusSigns = equationWrap.querySelectorAll(".plus");
+      const headline = document.getElementById("headline");
+      const message = document.getElementById("message");
+      const replayBtn = document.getElementById("replayBtn");
+
+      let timers = [];
+
+      function clearAllTimers() {
+        timers.forEach((id) => window.clearTimeout(id));
+        timers = [];
+      }
+
+      function schedule(fn, delay) {
+        const id = window.setTimeout(fn, delay);
+        timers.push(id);
+      }
+
+      // Bug Fix: Preserve original '.token', '.digit', '.plus' classes on replay
+      function resetAnimationState() {
+        clearAllTimers();
+
+        introNumber.classList.remove("is-visible", "is-hidden");
+        equationWrap.classList.remove("is-visible", "is-merged");
+        headline.classList.remove("is-visible");
+        message.classList.remove("is-visible");
+
+        plusSigns.forEach((plusEl) => {
+          plusEl.classList.remove("is-collapsed");
+        });
+      }
+
+      function playSequence() {
+        resetAnimationState();
+
+        // Force reflow so CSS transitions reliably restart on replay
+        void introNumber.offsetWidth;
+
+        // Stage 1: Show "11" immediately
+        introNumber.classList.add("is-visible");
+
+        // Stage 1 -> Hide "11" after exactly 1.5 seconds (1500ms)
+        schedule(() => {
+          introNumber.classList.remove("is-visible");
+          introNumber.classList.add("is-hidden");
+        }, 1500);
+
+        // Stage 2: Show "2 + 0 + 2 + 7" (after "11" completely disappears)
+        schedule(() => {
+          equationWrap.classList.add("is-visible");
+        }, 2050);
+
+        // Stage 3: Collapse "+" signs (no empty space) & smoothly merge into "2027"
+        schedule(() => {
+          plusSigns.forEach((plusEl) => {
+            plusEl.classList.add("is-collapsed");
+          });
+          equationWrap.classList.add("is-merged");
+        }, 3800);
+
+        // Stage 4: Show "HAPPY NEW YEAR" directly below "2027"
+        schedule(() => {
+          headline.classList.add("is-visible");
+        }, 4850);
+
+        // Stage 5: Show Bengali motivational message
+        schedule(() => {
+          message.classList.add("is-visible");
+        }, 5850);
+      }
+
+      // Replay triggers only the animation (music keeps playing without restarting)
+      replayBtn.addEventListener("click", () => {
+        playSequence();
+      });
+
+      /* ==========================================================
+         2. AMBIENT WINTER NIGHT MUSIC (No Music Button, Autoplay + Fallback)
+         ========================================================== */
+      let audioCtx = null;
+      let musicStarted = false;
+      let chordTimer = null;
+
+      function startAmbientMusic() {
+        if (musicStarted) return;
+
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+          }
+
+          if (audioCtx.state !== "running") {
+            return;
+          }
+
+          musicStarted = true;
+
+          const masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          masterGain.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 2.8);
+          masterGain.connect(audioCtx.destination);
+
+          // Gentle, peaceful, warm winter New Year chord progression (Hz)
+          const chords = [
+            [220.00, 261.63, 329.63, 392.00], // Am7
+            [174.61, 220.00, 261.63, 329.63], // Fmaj7
+            [196.00, 246.94, 293.66, 392.00], // G
+            [261.63, 329.63, 392.00, 493.88]  // Cmaj7
+          ];
+
+          let chordIndex = 0;
+
+          function playSoftChord() {
+            if (!audioCtx || audioCtx.state !== "running") return;
+            const now = audioCtx.currentTime;
+            const notes = chords[chordIndex % chords.length];
+            chordIndex++;
+
+            notes.forEach((freq, i) => {
+              const osc = audioCtx.createOscillator();
+              const noteGain = audioCtx.createGain();
+              const filter = audioCtx.createBiquadFilter();
+
+              osc.type = i === 0 ? "sine" : "triangle";
+              osc.frequency.setValueAtTime(freq, now);
+
+              filter.type = "lowpass";
+              filter.frequency.setValueAtTime(780, now);
+
+              noteGain.gain.setValueAtTime(0.0001, now);
+              noteGain.gain.exponentialRampToValueAtTime(0.08 / (i + 1), now + 1.4);
+              noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 5.6);
+
+              osc.connect(filter);
+              filter.connect(noteGain);
+              noteGain.connect(masterGain);
+
+              osc.start(now);
+              osc.stop(now + 5.8);
+            });
+          }
+
+          playSoftChord();
+          chordTimer = window.setInterval(playSoftChord, 4600);
+        } catch (err) {
+          // Safely ignore audio initialization errors
+        }
+      }
+
+      // Attempt immediate autoplay on load
+      startAmbientMusic();
+
+      // If browser policy blocks autoplay, start on first user interaction
+      const unlockEvents = ["pointerdown", "keydown", "touchstart"];
+      function handleFirstInteraction() {
+        startAmbientMusic();
+        if (musicStarted) {
+          unlockEvents.forEach((evt) => window.removeEventListener(evt, handleFirstInteraction));
+        }
+      }
+      unlockEvents.forEach((evt) =>
+        window.addEventListener(evt, handleFirstInteraction, { passive: true })
+      );
+
+      /* ==========================================================
+         3. ATMOSPHERIC CANVAS: Realistic Rising Steam & Winter Particles
+         ========================================================== */
+      const canvas = document.getElementById("atmosphereCanvas");
+      const ctx = canvas.getContext("2d");
+
+      let width = 0;
+      let height = 0;
+      const steamPuffs = [];
+      const winterParticles = [];
+      const stars = [];
+      const fireflies = [];
+      const fireworks = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createStar() {
+        return {
+          x: Math.random() * width,
+          y: Math.random() * (height * 0.58),
+          r: 0.6 + Math.random() * 1.4,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.015 + Math.random() * 0.03
+        };
+      }
+
+      function createFirefly() {
+        return {
+          x: Math.random() * width,
+          y: height * (0.48 + Math.random() * 0.42),
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.3,
+          r: 1.5 + Math.random() * 1.8,
+          phase: Math.random() * Math.PI * 2
+        };
+      }
+
+      function spawnFirework() {
+        const cx = width * (0.18 + Math.random() * 0.64);
+        const cy = height * (0.14 + Math.random() * 0.24);
+        const colors = ["#ffd479", "#ffae5c", "#fff0c2", "#ff8e72"];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const count = 18 + Math.floor(Math.random() * 12);
+
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const speed = 0.7 + Math.random() * 1.8;
+          fireworks.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 0,
+            maxLife: 70 + Math.random() * 40,
+            color
+          });
+        }
+      }
+
+      // Missing helper function: creates a soft rising steam puff from the pitha pot
+      function createSteamPuff() {
+        return {
+          x: width * 0.5 + (Math.random() - 0.5) * 44,
+          y: height * 0.72 + (Math.random() - 0.5) * 18,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: -(0.45 + Math.random() * 0.55),
+          radius: 22,
+          maxRadius: 55 + Math.random() * 45,
+          life: 0,
+          maxLife: 130 + Math.random() * 90,
+          alpha: 0
+        };
+      }
+
+      // Missing helper function: creates a gentle drifting winter mist/dew particle
+      function createWinterParticle() {
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: 0.25 + Math.random() * 0.45,
+          r: 0.8 + Math.random() * 1.8,
+          alpha: 0.15 + Math.random() * 0.38,
+          swayPhase: Math.random() * Math.PI * 2
+        };
+      }
+
+      function initAtmosphere() {
+        resizeCanvas();
+        steamPuffs.length = 0;
+        winterParticles.length = 0;
+        stars.length = 0;
+        fireflies.length = 0;
+        fireworks.length = 0;
+
+        for (let i = 0; i < 28; i++) {
+          const p = createSteamPuff();
+          p.life = Math.random() * p.maxLife;
+          p.y -= p.life * 0.45;
+          steamPuffs.push(p);
+        }
+
+        const particleCount = width < 600 ? 48 : 85;
+        for (let i = 0; i < particleCount; i++) {
+          winterParticles.push(createWinterParticle());
+        }
+
+        const starCount = width < 600 ? 35 : 65;
+        for (let i = 0; i < starCount; i++) {
+          stars.push(createStar());
+        }
+
+        const fireflyCount = width < 600 ? 10 : 18;
+        for (let i = 0; i < fireflyCount; i++) {
+          fireflies.push(createFirefly());
+        }
+      }
+
+      let frameTick = 0;
+      let fireworkTimer = 0;
+      function animateAtmosphere() {
+        frameTick += 0.01;
+        fireworkTimer++;
+        ctx.clearRect(0, 0, width, height);
+
+        // Twinkling winter night stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.phase += s.speed;
+          const alpha = 0.25 + (Math.sin(s.phase) * 0.5 + 0.5) * 0.65;
+          ctx.fillStyle = `rgba(255, 246, 224, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Occasional gentle golden New Year fireworks in the sky
+        if (fireworkTimer > 190 && Math.random() < 0.03) {
+          spawnFirework();
+          fireworkTimer = 0;
+        }
+
+        for (let i = fireworks.length - 1; i >= 0; i--) {
+          const fw = fireworks[i];
+          fw.life++;
+          fw.x += fw.vx;
+          fw.y += fw.vy;
+          fw.vy += 0.018; // soft gravity
+          const alpha = Math.max(0, 1 - fw.life / fw.maxLife);
+          ctx.globalAlpha = alpha * 0.85;
+          ctx.fillStyle = fw.color;
+          ctx.beginPath();
+          ctx.arc(fw.x, fw.y, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          if (fw.life >= fw.maxLife) {
+            fireworks.splice(i, 1);
+          }
+        }
+
+        // Soft rising steam from the pitha pot area
+        for (let i = 0; i < steamPuffs.length; i++) {
+          const p = steamPuffs[i];
+          p.life++;
+          p.x += p.vx + Math.sin(frameTick + i) * 0.18;
+          p.y += p.vy;
+
+          const progress = p.life / p.maxLife;
+          p.radius = 22 + (p.maxRadius - 22) * progress;
+
+          if (progress < 0.2) {
+            p.alpha = (progress / 0.2) * 0.16;
+          } else {
+            p.alpha = (1 - (progress - 0.2) / 0.8) * 0.16;
+          }
+
+          if (p.alpha > 0.002) {
+            const grad = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, p.radius);
+            grad.addColorStop(0, `rgba(235, 240, 248, ${p.alpha.toFixed(4)})`);
+            grad.addColorStop(0.55, `rgba(210, 220, 236, ${(p.alpha * 0.45).toFixed(4)})`);
+            grad.addColorStop(1, "rgba(210, 220, 236, 0)");
+
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (p.life >= p.maxLife) {
+            steamPuffs[i] = createSteamPuff();
+          }
+        }
+
+        // Winter mist / atmospheric particles
+        for (let i = 0; i < winterParticles.length; i++) {
+          const w = winterParticles[i];
+          w.x += w.vx + Math.sin(frameTick * 1.4 + w.swayPhase) * 0.15;
+          w.y += w.vy;
+
+          if (w.y > height + 6) {
+            w.y = -6;
+            w.x = Math.random() * width;
+          }
+          if (w.x > width + 6) w.x = -6;
+          if (w.x < -6) w.x = width + 6;
+
+          ctx.fillStyle = `rgba(230, 240, 255, ${w.alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Warm floating fireflies (জোনাকি পোকা)
+        for (let i = 0; i < fireflies.length; i++) {
+          const f = fireflies[i];
+          f.phase += 0.035;
+          f.x += f.vx + Math.sin(frameTick * 1.2 + i) * 0.25;
+          f.y += f.vy + Math.cos(frameTick * 1.5 + i) * 0.18;
+
+          if (f.x < -10) f.x = width + 10;
+          if (f.x > width + 10) f.x = -10;
+          if (f.y < height * 0.42) f.y = height * 0.9;
+          if (f.y > height + 10) f.y = height * 0.5;
+
+          const glowAlpha = 0.25 + (Math.sin(f.phase) * 0.5 + 0.5) * 0.7;
+          const grad = ctx.createRadialGradient(f.x, f.y, 0.5, f.x, f.y, f.r * 5);
+          grad.addColorStop(0, `rgba(255, 224, 130, ${glowAlpha.toFixed(3)})`);
+          grad.addColorStop(1, "rgba(255, 200, 90, 0)");
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r * 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        window.requestAnimationFrame(animateAtmosphere);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+
+      window.addEventListener("load", () => {
+        initAtmosphere();
+        animateAtmosphere();
+        playSequence();
+      });
+
+      window.addEventListener("beforeunload", () => {
+        clearAllTimers();
+        if (chordTimer) window.clearInterval(chordTimer);
+      });
+    })();
+  </script>
+</body>
+</html>
